@@ -1,0 +1,6 @@
+{
+  "name": "Reels Vault India",
+  "description": "Explore India's viral Instagram Reels timeline from 2020 to 2026 with audio analytics, hashtag revisit links, curated dance and style showcases, nostalgia suggestions, and personal saved lists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #09090D;
+  --color-surface: #111118;
+  --color-surface-elevated: #171722;
+  --color-border-hairline: #242434;
+  --color-border-strong: #36364D;
+  --color-ink: #F5F5F7;
+  --color-ink-secondary: #B2B2C6;
+  --color-ink-muted: #7C7C96;
+
+  --color-neon-pink: #FF2E7E;
+  --color-neon-cyan: #00E5FF;
+  --color-neon-violet: #A855F7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle nocturnal ambient glow on main canvas */
+.neon-backdrop {
+  background:
+    radial-gradient(ellipse 68% 36% at 15% 0%, rgba(255, 46, 126, 0.14), transparent 70%),
+    radial-gradient(ellipse 56% 32% at 86% 6%, rgba(0, 229, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 46% 30% at 50% 42%, rgba(168, 85, 247, 0.06), transparent 70%),
+    #09090D;
+}
+
+/* Subtle RGB gradient edge accent line */
+.rgb-hairline {
+  background: linear-gradient(90deg, #FF2E7E 0%, #A855F7 50%, #00E5FF 100%);
+}
+
+/* RGB glow border on active cards */
+.rgb-card-glow {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#111118, #111118) padding-box,
+    linear-gradient(125deg, rgba(255, 46, 126, 0.72), rgba(168, 85, 247, 0.45), rgba(0, 229, 255, 0.65)) border-box;
+  box-shadow:
+    0 0 28px -12px rgba(255, 46, 126, 0.32),
+    0 0 24px -14px rgba(0, 229, 255, 0.28);
+}
+
+.neon-card-hover {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.neon-card-hover:hover {
+  border-color: rgba(255, 46, 126, 0.55);
+  box-shadow:
+    0 0 24px -10px rgba(255, 46, 126, 0.38),
+    0 0 18px -12px rgba(0, 229, 255, 0.25);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
